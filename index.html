@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Mall · Software for power grids</title>
+<meta name="description" content="Akash Mall builds outage management software, load and price forecasting models and RAG assistants for Indian power utilities.">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="Akash Mall · Software for power grids">
+<meta property="og:description" content="Outage management, load forecasting and LLM assistants for Indian utilities.">
+<meta property="og:image" content="https://iakashmall.github.io/assets/og.png">
+<meta property="og:url" content="https://iakashmall.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="Akash Mall, back to top">Akash Mall</a>
+    <nav aria-label="Sections">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#model">Try the model</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--secondary nav__cta" href="assets/Akash-Mall-Resume.pdf" download>Résumé</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu>Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <canvas class="hero__grid" data-grid aria-hidden="true"></canvas>
+  <div class="container hero__inner">
+    <h1 id="hero-head" class="hero__head">
+      <span class="line" data-load style="--i:1">I write software</span>
+      <span class="line" data-load style="--i:2">for power grids.</span>
+    </h1>
+    <p class="lead hero__lead" data-load style="--i:3">Outage management, load forecasting and LLM assistants for Indian utilities.</p>
+    <div class="actions" data-load style="--i:4">
+      <a class="btn btn--primary" href="#work">See the work</a>
+      <a class="btn btn--secondary" href="mailto:akash.mall.mac@gmail.com">Email me</a>
+    </div>
+    <p class="hero__meta" data-load style="--i:5">Software Engineer at Sharika Spintech</p>
+  </div>
+  <figure class="hero__photo" data-load style="--i:2">
+    <img src="assets/face.jpg" width="900" height="1149" alt="Akash Mall" fetchpriority="high">
+  </figure>
+  <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Pause motion</button>
+</section>
+
+<section class="chapter" id="blackout" aria-labelledby="blackout-head">
+  <div class="chapter__pin">
+    <div class="container chapter__grid">
+      <div class="chapter__text">
+        <h2 id="blackout-head">30 July 2012, 02:35</h2>
+        <ol class="chapter__steps" data-steps>
+          <li data-step="0">My Delhi load model expected the city to draw about 3,750&nbsp;MW at 02:00.</li>
+          <li data-step="1">Then the northern grid tripped. The first reading after the gap: 554&nbsp;MW at 07:00.</li>
+          <li data-step="2">At 13:00 the next day it failed again, and Delhi fell to 627&nbsp;MW.</li>
+          <li data-step="3">Demand never left. Supply did. Over the whole unseen year, the model was off by 2.89%.</li>
+        </ol>
+      </div>
+      <figure class="chart" data-blackout>
+        <svg class="chart__svg" viewBox="0 0 720 440" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Delhi electricity load, 28 July to 1 August 2012</title>
+          <desc id="chart-desc">The model’s forecast stays between about 3,000 and 4,800 megawatts. Actual load collapses twice, on 30 July from 02:00 and on 31 July at 13:00, when the northern grid failed.</desc>
+          <g class="c-grid"><line x1="56" x2="704" y1="380.0" y2="380.0"/><line x1="56" x2="704" y1="315.3" y2="315.3"/><line x1="56" x2="704" y1="250.5" y2="250.5"/><line x1="56" x2="704" y1="185.8" y2="185.8"/><line x1="56" x2="704" y1="121.1" y2="121.1"/><line x1="56" x2="704" y1="56.4" y2="56.4"/></g><g class="c-axis"><text x="46" y="384.0" text-anchor="end">0</text><text x="46" y="319.3" text-anchor="end">1,000</text><text x="46" y="254.5" text-anchor="end">2,000</text><text x="46" y="189.8" text-anchor="end">3,000</text><text x="46" y="125.1" text-anchor="end">4,000</text><text x="46" y="60.4" text-anchor="end">5,000</text><text x="46" y="16" text-anchor="end">MW</text><text x="56.0" y="404">28 Jul</text><text x="186.7" y="404">29 Jul</text><text x="317.4" y="404">30 Jul</text><text x="448.1" y="404">31 Jul</text><text x="578.8" y="404">1 Aug</text></g><rect class="c-gap" x="331.0" y="24" width="5.4" height="356"/><rect class="c-gap" x="336.5" y="24" width="5.4" height="356"/><rect class="c-gap" x="341.9" y="24" width="5.4" height="356"/><rect class="c-gap" x="347.4" y="24" width="5.4" height="356"/><rect class="c-gap" x="521.6" y="24" width="5.4" height="356"/><path class="c-model" d="M56.0 106.3L61.4 122.5L66.9 134.0L72.3 141.6L77.8 146.2L83.2 151.4L88.7 162.5L94.1 165.0L99.6 161.5L105.0 149.8L110.5 139.3L115.9 130.7L121.3 125.2L126.8 126.1L132.2 108.6L137.7 106.0L143.1 107.5L148.6 113.2L154.0 118.8L159.5 118.4L164.9 114.1L170.4 109.3L175.8 101.7L181.2 100.1L186.7 110.5L192.1 121.1L197.6 133.5L203.0 143.1L208.5 150.0L213.9 157.3L219.4 168.5L224.8 172.2L230.3 172.4L235.7 161.5L241.1 151.5L246.6 144.7L252.0 143.4L257.5 146.4L262.9 141.4L268.4 135.5L273.8 137.1L279.3 139.0L284.7 141.5L290.2 131.2L295.6 124.3L301.0 118.8L306.5 110.2L311.9 111.8L317.4 118.2L322.8 129.2L328.3 137.0M355.5 164.1L360.9 168.9L366.4 153.5L371.8 137.6L377.3 138.9L382.7 140.3L388.2 139.7L393.6 137.4L399.1 130.3L404.5 127.2L409.9 126.7L415.4 131.3L420.8 125.8L426.3 121.7L431.7 117.9L437.2 112.7L442.6 114.0L448.1 128.2L453.5 136.3L459.0 145.4L464.4 154.5L469.8 162.4L475.3 174.4L480.7 179.5L486.2 189.0L491.6 187.3L497.1 162.6L502.5 148.1L508.0 143.0L513.4 139.2L518.9 136.8M529.7 129.6L535.2 139.3L540.6 145.8L546.1 150.7L551.5 146.5L557.0 146.3L562.4 155.2L567.9 155.1L573.3 161.1L578.8 171.8L584.2 182.7L589.6 187.5L595.1 194.4L600.5 199.7L606.0 201.2L611.4 202.3L616.9 201.2L622.3 200.2L627.8 185.2L633.2 172.7L638.7 170.7L644.1 165.1L649.5 165.2L655.0 167.9L660.4 156.8L665.9 147.6L671.3 125.2L676.8 132.6L682.2 128.7L687.7 129.8L693.1 132.3L698.6 130.2L704.0 136.9" data-model/><clipPath id="reveal"><rect data-clip x="52" y="0" width="656" height="440"/></clipPath><path class="c-actual" d="M56.0 112.6L61.4 125.9L66.9 137.7L72.3 144.0L77.8 151.7L83.2 158.1L88.7 163.3L94.1 162.0L99.6 160.6L105.0 142.8L110.5 121.6L115.9 121.7L121.3 120.5L126.8 120.0L132.2 104.7L137.7 99.7L143.1 104.5L148.6 111.5L154.0 114.6L159.5 108.7L164.9 106.0L170.4 107.0L175.8 98.8L181.2 98.5L186.7 111.5L192.1 126.5L197.6 138.4L203.0 149.8L208.5 156.9L213.9 165.6L219.4 169.2L224.8 169.8L230.3 168.6L235.7 163.3L241.1 151.1L246.6 145.3L252.0 145.0L257.5 148.6L262.9 146.3L268.4 143.0L273.8 141.2L279.3 143.6L284.7 143.6L290.2 130.0L295.6 116.9L301.0 111.9L306.5 103.0L311.9 104.8L317.4 119.7L322.8 133.8L328.3 203.7M355.5 344.1L360.9 316.4L366.4 251.6L371.8 206.1L377.3 167.4L382.7 134.2L388.2 136.0L393.6 109.0L399.1 90.0L404.5 98.6L409.9 111.6L415.4 116.3L420.8 108.6L426.3 101.9L431.7 97.5L437.2 92.2L442.6 96.8L448.1 114.5L453.5 130.0L459.0 140.9L464.4 148.1L469.8 158.1L475.3 166.9L480.7 178.0L486.2 192.3L491.6 191.8L497.1 170.7L502.5 148.9L508.0 138.5L513.4 142.0L518.9 339.4M529.7 328.0L535.2 286.3L540.6 236.6L546.1 174.7L551.5 147.8L557.0 124.2L562.4 127.2L567.9 118.7L573.3 126.7L578.8 144.1L584.2 159.2L589.6 169.6L595.1 178.6L600.5 189.5L606.0 192.5L611.4 186.2L616.9 186.6L622.3 179.3L627.8 159.2L633.2 141.7L638.7 135.7L644.1 136.4L649.5 144.8L655.0 134.7L660.4 133.6L665.9 135.1L671.3 155.3L676.8 146.6L682.2 134.4L687.7 134.2L693.1 136.9L698.6 131.3L704.0 133.8" clip-path="url(#reveal)"/><g class="c-note" data-note="1"><line x1="355.5" x2="355.5" y1="24" y2="380"/><circle cx="355.5" cy="344.1" r="4" fill="var(--color-ink)"/><text x="363.5" y="348.1" text-anchor="start">554 MW at 07:00</text><text class="sub" x="363.5" y="366.1" text-anchor="start">first reading after the trip</text></g><g class="c-note" data-note="2"><line x1="518.9" x2="518.9" y1="24" y2="380"/><circle cx="518.9" cy="339.4" r="4" fill="var(--color-ink)"/><text x="526.9" y="343.4" text-anchor="start">627 MW at 13:00</text><text class="sub" x="526.9" y="361.4" text-anchor="start">the grid fails again</text></g>
+        </svg>
+        <figcaption><span class="key key--actual">Actual load</span> <span class="key key--model">Model forecast</span> Hourly, from the DILLI·GRID test year. Gaps are hours missing from the record.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-head">
+  <div class="container">
+    <h2 id="work-head" data-reveal>Five systems I have built</h2>
+
+    <article class="case" data-reveal aria-labelledby="oms-head">
+      <div class="case__text">
+        <h3 id="oms-head" class="case__title">Outage Management System</h3>
+        <p class="case__role">UPCL Ganga Corridor, 15 substations. Team project at Sharika Spintech.</p>
+        <p>I built the crew workload-rebalancing engine and trip-impact prediction for affected transformers and customers, load-tested Kafka alarm ingestion and set up CI.</p>
+        <dl class="figs">
+          <div><dt>Kafka alarms, no consumer lag</dt><dd><span class="fig" data-count="1000">1,000</span><span class="unit">/s</span></dd></div>
+          <div><dt>Unit tests on my engine</dt><dd><span class="fig" data-count="22">22</span></dd></div>
+          <div><dt>CI test suites</dt><dd><span class="fig" data-count="8">8</span></dd></div>
+        </dl>
+        <p class="stack">Node.js, PostgreSQL/PostGIS, Kafka, Docker, GitHub Actions</p>
+        <a class="link" href="https://github.com/iakashmall/Outage-Management-System">Code on GitHub</a>
+      </div>
+      <div class="case__media well">
+        <svg class="flow" viewBox="0 0 560 360" role="img" aria-label="Architecture: SCADA alarms flow through Kafka into the backend, which writes to PostGIS and pushes live updates to the control room and the crew app" data-flow>
+          <g class="flow__edges">
+            <path id="e1" d="M120 180H170"/><path id="e2" d="M290 180H330"/><path id="e3" d="M395 205V260"/>
+            <path id="e4" d="M460 165C480 165 470 95 490 95"/><path id="e5" d="M460 195C480 195 470 265 490 265"/>
+          </g>
+          <g class="flow__nodes">
+            <g transform="translate(16 152)"><rect width="104" height="56"/><text x="14" y="25">SCADA</text><text class="s" x="14" y="44">live alarms</text></g>
+            <g transform="translate(170 152)"><rect width="120" height="56"/><text x="14" y="25">Kafka</text><text class="s" x="14" y="44">event bus</text></g>
+            <g transform="translate(330 152)"><rect class="hot" width="130" height="56"/><text x="14" y="25">Backend</text><text class="s" x="14" y="44">state machine</text></g>
+            <g transform="translate(330 260)"><rect width="130" height="56"/><text x="14" y="25">PostGIS</text><text class="s" x="14" y="44">network, outages</text></g>
+            <g transform="translate(490 67)"><rect width="56" height="56"/><text x="10" y="33">Web</text></g>
+            <g transform="translate(490 237)"><rect width="56" height="56"/><text x="10" y="33">Crew</text></g>
+          </g>
+          <g class="flow__dots" data-dots></g>
+          <text class="s" x="16" y="40">Control room web app and Android crew app,</text>
+          <text class="s" x="16" y="60">updated live over socket.io</text>
+        </svg>
+      </div>
+    </article>
+
+    <article class="case case--flip" data-reveal aria-labelledby="rag-head">
+      <div class="case__text">
+        <h3 id="rag-head" class="case__title">Ask My Portfolio</h3>
+        <p class="case__role">A RAG assistant over my own project docs, running fully local.</p>
+        <p>Answers come only from retrieved context, with citations. When the right chunk ranked outside the top 3, I prefixed project names to every chunk before embedding; all five returned chunks then matched the source.</p>
+        <dl class="figs">
+          <div><dt>Cited answer, local Llama 3.2</dt><dd><span class="fig">3.8</span><span class="unit">s</span></dd></div>
+          <div><dt>Chunks, 384-dim embeddings</dt><dd><span class="fig" data-count="50">50</span></dd></div>
+        </dl>
+        <p class="stack">LangChain, FAISS, sentence-transformers, Ollama</p>
+        <a class="link" href="https://github.com/iakashmall/ask-my-portfolio">Code on GitHub</a>
+      </div>
+      <div class="case__media well rag" data-rag>
+        <div class="rag__q"><p>What did Akash build in the outage management system?</p></div>
+        <p class="rag__status" data-rag-status>Searching 50 chunks, top 5</p>
+        <ol class="rag__src" aria-label="Retrieved sources">
+          <li>OMS README</li><li>OMS README</li><li>Résumé</li><li>OMS docs</li><li>Résumé</li>
+        </ol>
+        <p class="rag__a" data-rag-answer>He engineered a priority-weighted crew workload-rebalancing engine with 22 unit tests, and trip-impact prediction for affected transformers and customers [1][2]. He also load-tested Kafka alarm ingestion to 1,000 events a second and set up GitHub Actions with 8 test suites [3][5].</p>
+        <div class="rag__foot">
+          <p>A replay of a typical exchange. The answer paraphrases the project docs.</p>
+          <button class="btn btn--quiet" type="button" data-rag-replay>Replay</button>
+        </div>
+      </div>
+    </article>
+
+    <ol class="index" data-reveal>
+      <li>
+        <h3 class="index__title"><a href="https://github.com/iakashmall/DILLI-GRID-Delhi-Electricity-Load-Forecasting">DILLI·GRID</a></h3>
+        <p>Delhi hourly load on 25,867 rows of real load and weather. Seven models compared; predicting the ratio to the 24-hour mean fixed record-peak extrapolation.</p>
+        <p class="index__fig"><span class="fig">2.89%</span> MAPE, R² 0.975</p>
+      </li>
+      <li>
+        <h3 class="index__title"><a href="https://github.com/iakashmall/iex-price-forecasting">IEX day-ahead prices</a></h3>
+        <p>24 hourly prices from 24 features, walk-forward backtests, PSI drift checks and a retrain trigger. Benchmarked on synthetic data.</p>
+        <p class="index__fig"><span class="fig">−34%</span> MAE, LSTM against XGBoost</p>
+      </li>
+      <li>
+        <h3 class="index__title"><a href="https://github.com/iakashmall/Transformer">PowerLoad Transformer</a></h3>
+        <p>An encoder-decoder Transformer in PyTorch, four attention heads and two layers, mapping 168 hours and 13 signals to a 24-hour forecast.</p>
+        <p class="index__fig"><span class="fig">168</span> hours in, 24 out</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="lab" id="model" aria-labelledby="lab-head">
+  <div class="container lab__grid">
+    <div class="lab__intro" data-reveal>
+      <h2 id="lab-head">Ask the model about any hour in Delhi</h2>
+      <p>This is the DILLI·GRID model itself: 220 trees running in your browser, no server. It learned from 2010 to 2012, so it answers in that era’s terms.</p>
+    </div>
+    <form class="lab__panel well" data-lab aria-describedby="lab-note" onsubmit="return false">
+      <div class="lab__controls">
+        <label>Month
+          <select name="month">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+          </select>
+        </label>
+        <label>Day
+          <select name="dow">
+            <option value="0">Monday</option><option value="1">Tuesday</option><option value="2" selected>Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option>
+          </select>
+        </label>
+        <label class="range">Hour <output name="hourOut">15:00</output>
+          <input type="range" name="hour" min="0" max="23" value="15">
+        </label>
+        <label class="range">Temperature <output name="tempOut">40 °C</output>
+          <input type="range" name="temp" min="2" max="47" step="0.5" value="40">
+        </label>
+        <label class="range">Humidity <output name="humOut">30%</output>
+          <input type="range" name="hum" min="5" max="100" value="30">
+        </label>
+        <label class="check"><input type="checkbox" name="holiday"> Public holiday</label>
+        <button class="btn btn--quiet" type="button" data-typical>Typical weather</button>
+      </div>
+      <div class="lab__out">
+        <p class="lab__label" id="lab-note">Predicted Delhi load</p>
+        <p class="lab__value" aria-live="polite"><span class="fig fig--xl" data-mw>…</span><span class="unit">MW</span></p>
+        <svg class="lab__day" viewBox="0 0 480 160" role="img" aria-label="Predicted load for each hour of the chosen day" data-day></svg>
+        <p class="lab__foot">The same day, hour by hour. Lag-free version, 5.1% error on held-out data.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="path" id="path" aria-labelledby="path-head">
+  <div class="container path__grid">
+    <div class="path__side" data-reveal>
+      <h2 id="path-head">From feeders to forecasts</h2>
+      <figure class="portrait">
+        <video src="assets/towers.mp4" poster="assets/towers.jpg" width="720" height="960" muted playsinline preload="none" data-towers aria-label="Akash sitting on a ledge between apartment towers at dusk"></video>
+      </figure>
+    </div>
+    <div>
+      <ol class="log" data-reveal>
+        <li class="is-now">
+          <p class="log__when"><time datetime="2026-10">Oct 2026</time> to now</p>
+          <h3>Software Engineer, Sharika Spintech</h3>
+          <p>Production outage management and SCADA software in Python and Node.js, with CI/CD and automated tests.</p>
+        </li>
+        <li>
+          <p class="log__when"><time datetime="2026-02">Feb</time> to <time datetime="2026-09">Sep 2026</time></p>
+          <h3>Graduate Engineer Trainee, Sharika Enterprises</h3>
+          <p>A SCADA analytics platform over 50+ live feeder tags, with anomaly detection and KPI dashboards; manual monitoring down about 20%. Benchmarked NHITS and PatchTST for 5-hour feeder load forecasts.</p>
+        </li>
+        <li>
+          <p class="log__when"><time datetime="2025-08">2025</time></p>
+          <h3>B.Tech, JSS Academy of Technical Education</h3>
+          <p>CGPA 7.94.</p>
+        </li>
+      </ol>
+      <dl class="tools" data-reveal>
+        <div><dt>LLMs</dt><dd>RAG, prompt engineering, LangChain, FAISS, sentence-transformers, Ollama</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, XGBoost, LSTM, Transformers, PSI drift monitoring</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, Node.js, PostgreSQL, PostGIS, Kafka, Keycloak</dd></div>
+        <div><dt>Delivery</dt><dd>Docker, GitHub Actions, unit and load testing</dd></div>
+        <div><dt>Power systems</dt><dd>SCADA (Action.NET), outage management, IEEE 1366 indices</dd></div>
+        <div><dt>Learning now</dt><dd>Agent frameworks, cloud deployment</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="contact" id="contact" aria-labelledby="contact-head">
+  <div class="container contact__grid">
+    <figure class="contact__photo" data-reveal><img src="assets/skyline.jpg" width="1600" height="1706" alt="" loading="lazy"></figure>
+    <div class="contact__body">
+    <h2 id="contact-head" class="contact__head" data-reveal>Building for the grid? Write to me.</h2>
+    <a class="contact__mail" href="mailto:akash.mall.mac@gmail.com" data-reveal>akash.mall.mac<wbr>@gmail.com</a>
+    <div class="contact__row">
+      <ul class="contact__links">
+        <li><a href="https://linkedin.com/in/akashmall16">LinkedIn</a></li>
+        <li><a href="https://github.com/iakashmall">GitHub</a></li>
+        <li><a href="assets/Akash-Mall-Resume.pdf" download>Résumé (PDF)</a></li>
+      </ul>
+      <p class="contact__note">Load data: Delhi SLDC via the public Ecohen4/Delhi dataset. Blackout times: Wikipedia, 2012 India blackouts.</p>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
