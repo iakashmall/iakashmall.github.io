@@ -25,7 +25,7 @@
   <div class="container nav__row">
     <a class="wordmark" href="#top" aria-label="Akash Mall, back to top">Akash Mall</a>
     <nav aria-label="Sections">
-      <ul class="nav__links" id="nav-links">
+      <ul class="nav__links" id="nav-links"><li class="nav__ind" aria-hidden="true" data-ind></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#model">Try the model</a></li>
         <li><a href="#path">Path</a></li>
@@ -37,14 +37,15 @@
   </div>
 </header>
 
+<div class="spine" aria-hidden="true" data-spine><span class="spine__fill"></span></div>
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="hero-head">
   <canvas class="hero__grid" data-grid aria-hidden="true"></canvas>
   <div class="container hero__inner">
-    <h1 id="hero-head" class="hero__head">
-      <span class="line" data-load style="--i:1">I write software</span>
-      <span class="line" data-load style="--i:2">for power grids.</span>
+    <h1 id="hero-head" class="hero__head" aria-label="I write software for power grids." data-split>
+      <span class="line">I write software</span>
+      <span class="line">for power grids.</span>
     </h1>
     <p class="lead hero__lead" data-load style="--i:3">Outage management, load forecasting and LLM assistants for Indian utilities.</p>
     <div class="actions" data-load style="--i:4">
@@ -53,10 +54,13 @@
     </div>
     <p class="hero__meta" data-load style="--i:5">Software Engineer at Sharika Spintech</p>
   </div>
-  <figure class="hero__photo" data-load style="--i:2">
+  <figure class="hero__photo" data-wipe-load>
     <img src="assets/face.jpg" width="900" height="1149" alt="Akash Mall" fetchpriority="high">
   </figure>
-  <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Pause motion</button>
+  <div class="hero__controls">
+    <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Pause motion</button>
+    <p class="hero__hint" data-hint>Move over the grid to draw load. Click a line to trip it.</p>
+  </div>
 </section>
 
 <section class="chapter" id="blackout" aria-labelledby="blackout-head">
@@ -75,7 +79,7 @@
         <svg class="chart__svg" viewBox="0 0 720 440" role="img" aria-labelledby="chart-title chart-desc">
           <title id="chart-title">Delhi electricity load, 28 July to 1 August 2012</title>
           <desc id="chart-desc">The model’s forecast stays between about 3,000 and 4,800 megawatts. Actual load collapses twice, on 30 July from 02:00 and on 31 July at 13:00, when the northern grid failed.</desc>
-          <g class="c-grid"><line x1="56" x2="704" y1="380.0" y2="380.0"/><line x1="56" x2="704" y1="315.3" y2="315.3"/><line x1="56" x2="704" y1="250.5" y2="250.5"/><line x1="56" x2="704" y1="185.8" y2="185.8"/><line x1="56" x2="704" y1="121.1" y2="121.1"/><line x1="56" x2="704" y1="56.4" y2="56.4"/></g><g class="c-axis"><text x="46" y="384.0" text-anchor="end">0</text><text x="46" y="319.3" text-anchor="end">1,000</text><text x="46" y="254.5" text-anchor="end">2,000</text><text x="46" y="189.8" text-anchor="end">3,000</text><text x="46" y="125.1" text-anchor="end">4,000</text><text x="46" y="60.4" text-anchor="end">5,000</text><text x="46" y="16" text-anchor="end">MW</text><text x="56.0" y="404">28 Jul</text><text x="186.7" y="404">29 Jul</text><text x="317.4" y="404">30 Jul</text><text x="448.1" y="404">31 Jul</text><text x="578.8" y="404">1 Aug</text></g><rect class="c-gap" x="331.0" y="24" width="5.4" height="356"/><rect class="c-gap" x="336.5" y="24" width="5.4" height="356"/><rect class="c-gap" x="341.9" y="24" width="5.4" height="356"/><rect class="c-gap" x="347.4" y="24" width="5.4" height="356"/><rect class="c-gap" x="521.6" y="24" width="5.4" height="356"/><path class="c-model" d="M56.0 106.3L61.4 122.5L66.9 134.0L72.3 141.6L77.8 146.2L83.2 151.4L88.7 162.5L94.1 165.0L99.6 161.5L105.0 149.8L110.5 139.3L115.9 130.7L121.3 125.2L126.8 126.1L132.2 108.6L137.7 106.0L143.1 107.5L148.6 113.2L154.0 118.8L159.5 118.4L164.9 114.1L170.4 109.3L175.8 101.7L181.2 100.1L186.7 110.5L192.1 121.1L197.6 133.5L203.0 143.1L208.5 150.0L213.9 157.3L219.4 168.5L224.8 172.2L230.3 172.4L235.7 161.5L241.1 151.5L246.6 144.7L252.0 143.4L257.5 146.4L262.9 141.4L268.4 135.5L273.8 137.1L279.3 139.0L284.7 141.5L290.2 131.2L295.6 124.3L301.0 118.8L306.5 110.2L311.9 111.8L317.4 118.2L322.8 129.2L328.3 137.0M355.5 164.1L360.9 168.9L366.4 153.5L371.8 137.6L377.3 138.9L382.7 140.3L388.2 139.7L393.6 137.4L399.1 130.3L404.5 127.2L409.9 126.7L415.4 131.3L420.8 125.8L426.3 121.7L431.7 117.9L437.2 112.7L442.6 114.0L448.1 128.2L453.5 136.3L459.0 145.4L464.4 154.5L469.8 162.4L475.3 174.4L480.7 179.5L486.2 189.0L491.6 187.3L497.1 162.6L502.5 148.1L508.0 143.0L513.4 139.2L518.9 136.8M529.7 129.6L535.2 139.3L540.6 145.8L546.1 150.7L551.5 146.5L557.0 146.3L562.4 155.2L567.9 155.1L573.3 161.1L578.8 171.8L584.2 182.7L589.6 187.5L595.1 194.4L600.5 199.7L606.0 201.2L611.4 202.3L616.9 201.2L622.3 200.2L627.8 185.2L633.2 172.7L638.7 170.7L644.1 165.1L649.5 165.2L655.0 167.9L660.4 156.8L665.9 147.6L671.3 125.2L676.8 132.6L682.2 128.7L687.7 129.8L693.1 132.3L698.6 130.2L704.0 136.9" data-model/><clipPath id="reveal"><rect data-clip x="52" y="0" width="656" height="440"/></clipPath><path class="c-actual" d="M56.0 112.6L61.4 125.9L66.9 137.7L72.3 144.0L77.8 151.7L83.2 158.1L88.7 163.3L94.1 162.0L99.6 160.6L105.0 142.8L110.5 121.6L115.9 121.7L121.3 120.5L126.8 120.0L132.2 104.7L137.7 99.7L143.1 104.5L148.6 111.5L154.0 114.6L159.5 108.7L164.9 106.0L170.4 107.0L175.8 98.8L181.2 98.5L186.7 111.5L192.1 126.5L197.6 138.4L203.0 149.8L208.5 156.9L213.9 165.6L219.4 169.2L224.8 169.8L230.3 168.6L235.7 163.3L241.1 151.1L246.6 145.3L252.0 145.0L257.5 148.6L262.9 146.3L268.4 143.0L273.8 141.2L279.3 143.6L284.7 143.6L290.2 130.0L295.6 116.9L301.0 111.9L306.5 103.0L311.9 104.8L317.4 119.7L322.8 133.8L328.3 203.7M355.5 344.1L360.9 316.4L366.4 251.6L371.8 206.1L377.3 167.4L382.7 134.2L388.2 136.0L393.6 109.0L399.1 90.0L404.5 98.6L409.9 111.6L415.4 116.3L420.8 108.6L426.3 101.9L431.7 97.5L437.2 92.2L442.6 96.8L448.1 114.5L453.5 130.0L459.0 140.9L464.4 148.1L469.8 158.1L475.3 166.9L480.7 178.0L486.2 192.3L491.6 191.8L497.1 170.7L502.5 148.9L508.0 138.5L513.4 142.0L518.9 339.4M529.7 328.0L535.2 286.3L540.6 236.6L546.1 174.7L551.5 147.8L557.0 124.2L562.4 127.2L567.9 118.7L573.3 126.7L578.8 144.1L584.2 159.2L589.6 169.6L595.1 178.6L600.5 189.5L606.0 192.5L611.4 186.2L616.9 186.6L622.3 179.3L627.8 159.2L633.2 141.7L638.7 135.7L644.1 136.4L649.5 144.8L655.0 134.7L660.4 133.6L665.9 135.1L671.3 155.3L676.8 146.6L682.2 134.4L687.7 134.2L693.1 136.9L698.6 131.3L704.0 133.8" clip-path="url(#reveal)"/><g class="c-note" data-note="1"><line x1="355.5" x2="355.5" y1="24" y2="380"/><circle cx="355.5" cy="344.1" r="4" fill="var(--color-ink)"/><text x="363.5" y="348.1" text-anchor="start">554 MW at 07:00</text><text class="sub" x="363.5" y="366.1" text-anchor="start">first reading after the trip</text></g><g class="c-note" data-note="2"><line x1="518.9" x2="518.9" y1="24" y2="380"/><circle cx="518.9" cy="339.4" r="4" fill="var(--color-ink)"/><text x="526.9" y="343.4" text-anchor="start">627 MW at 13:00</text><text class="sub" x="526.9" y="361.4" text-anchor="start">the grid fails again</text></g>
+          <g class="c-grid"><line x1="56" x2="704" y1="380.0" y2="380.0"/><line x1="56" x2="704" y1="315.3" y2="315.3"/><line x1="56" x2="704" y1="250.5" y2="250.5"/><line x1="56" x2="704" y1="185.8" y2="185.8"/><line x1="56" x2="704" y1="121.1" y2="121.1"/><line x1="56" x2="704" y1="56.4" y2="56.4"/></g><g class="c-axis"><text x="46" y="384.0" text-anchor="end">0</text><text x="46" y="319.3" text-anchor="end">1,000</text><text x="46" y="254.5" text-anchor="end">2,000</text><text x="46" y="189.8" text-anchor="end">3,000</text><text x="46" y="125.1" text-anchor="end">4,000</text><text x="46" y="60.4" text-anchor="end">5,000</text><text x="46" y="16" text-anchor="end">MW</text><text x="56.0" y="404">28 Jul</text><text x="186.7" y="404">29 Jul</text><text x="317.4" y="404">30 Jul</text><text x="448.1" y="404">31 Jul</text><text x="578.8" y="404">1 Aug</text></g><rect class="c-gap" x="331.0" y="24" width="5.4" height="356"/><rect class="c-gap" x="336.5" y="24" width="5.4" height="356"/><rect class="c-gap" x="341.9" y="24" width="5.4" height="356"/><rect class="c-gap" x="347.4" y="24" width="5.4" height="356"/><rect class="c-gap" x="521.6" y="24" width="5.4" height="356"/><path class="c-model" d="M56.0 106.3L61.4 122.5L66.9 134.0L72.3 141.6L77.8 146.2L83.2 151.4L88.7 162.5L94.1 165.0L99.6 161.5L105.0 149.8L110.5 139.3L115.9 130.7L121.3 125.2L126.8 126.1L132.2 108.6L137.7 106.0L143.1 107.5L148.6 113.2L154.0 118.8L159.5 118.4L164.9 114.1L170.4 109.3L175.8 101.7L181.2 100.1L186.7 110.5L192.1 121.1L197.6 133.5L203.0 143.1L208.5 150.0L213.9 157.3L219.4 168.5L224.8 172.2L230.3 172.4L235.7 161.5L241.1 151.5L246.6 144.7L252.0 143.4L257.5 146.4L262.9 141.4L268.4 135.5L273.8 137.1L279.3 139.0L284.7 141.5L290.2 131.2L295.6 124.3L301.0 118.8L306.5 110.2L311.9 111.8L317.4 118.2L322.8 129.2L328.3 137.0M355.5 164.1L360.9 168.9L366.4 153.5L371.8 137.6L377.3 138.9L382.7 140.3L388.2 139.7L393.6 137.4L399.1 130.3L404.5 127.2L409.9 126.7L415.4 131.3L420.8 125.8L426.3 121.7L431.7 117.9L437.2 112.7L442.6 114.0L448.1 128.2L453.5 136.3L459.0 145.4L464.4 154.5L469.8 162.4L475.3 174.4L480.7 179.5L486.2 189.0L491.6 187.3L497.1 162.6L502.5 148.1L508.0 143.0L513.4 139.2L518.9 136.8M529.7 129.6L535.2 139.3L540.6 145.8L546.1 150.7L551.5 146.5L557.0 146.3L562.4 155.2L567.9 155.1L573.3 161.1L578.8 171.8L584.2 182.7L589.6 187.5L595.1 194.4L600.5 199.7L606.0 201.2L611.4 202.3L616.9 201.2L622.3 200.2L627.8 185.2L633.2 172.7L638.7 170.7L644.1 165.1L649.5 165.2L655.0 167.9L660.4 156.8L665.9 147.6L671.3 125.2L676.8 132.6L682.2 128.7L687.7 129.8L693.1 132.3L698.6 130.2L704.0 136.9" data-model/><g class="c-now" data-now><line x1="0" x2="0" y1="24" y2="380"/><rect class="c-now__tag" x="-58" y="-2" width="116" height="40"/><text class="c-now__t" x="0" y="14" text-anchor="middle" data-now-t>28 Jul 00:00</text><text class="c-now__v" x="0" y="31" text-anchor="middle" data-now-v>—</text></g><clipPath id="reveal"><rect data-clip x="52" y="0" width="656" height="440"/></clipPath><path class="c-actual" d="M56.0 112.6L61.4 125.9L66.9 137.7L72.3 144.0L77.8 151.7L83.2 158.1L88.7 163.3L94.1 162.0L99.6 160.6L105.0 142.8L110.5 121.6L115.9 121.7L121.3 120.5L126.8 120.0L132.2 104.7L137.7 99.7L143.1 104.5L148.6 111.5L154.0 114.6L159.5 108.7L164.9 106.0L170.4 107.0L175.8 98.8L181.2 98.5L186.7 111.5L192.1 126.5L197.6 138.4L203.0 149.8L208.5 156.9L213.9 165.6L219.4 169.2L224.8 169.8L230.3 168.6L235.7 163.3L241.1 151.1L246.6 145.3L252.0 145.0L257.5 148.6L262.9 146.3L268.4 143.0L273.8 141.2L279.3 143.6L284.7 143.6L290.2 130.0L295.6 116.9L301.0 111.9L306.5 103.0L311.9 104.8L317.4 119.7L322.8 133.8L328.3 203.7M355.5 344.1L360.9 316.4L366.4 251.6L371.8 206.1L377.3 167.4L382.7 134.2L388.2 136.0L393.6 109.0L399.1 90.0L404.5 98.6L409.9 111.6L415.4 116.3L420.8 108.6L426.3 101.9L431.7 97.5L437.2 92.2L442.6 96.8L448.1 114.5L453.5 130.0L459.0 140.9L464.4 148.1L469.8 158.1L475.3 166.9L480.7 178.0L486.2 192.3L491.6 191.8L497.1 170.7L502.5 148.9L508.0 138.5L513.4 142.0L518.9 339.4M529.7 328.0L535.2 286.3L540.6 236.6L546.1 174.7L551.5 147.8L557.0 124.2L562.4 127.2L567.9 118.7L573.3 126.7L578.8 144.1L584.2 159.2L589.6 169.6L595.1 178.6L600.5 189.5L606.0 192.5L611.4 186.2L616.9 186.6L622.3 179.3L627.8 159.2L633.2 141.7L638.7 135.7L644.1 136.4L649.5 144.8L655.0 134.7L660.4 133.6L665.9 135.1L671.3 155.3L676.8 146.6L682.2 134.4L687.7 134.2L693.1 136.9L698.6 131.3L704.0 133.8" clip-path="url(#reveal)"/><g class="c-note" data-note="1"><line x1="355.5" x2="355.5" y1="24" y2="380"/><circle cx="355.5" cy="344.1" r="4" fill="var(--color-ink)"/><text x="363.5" y="348.1" text-anchor="start">554 MW at 07:00</text><text class="sub" x="363.5" y="366.1" text-anchor="start">first reading after the trip</text></g><g class="c-note" data-note="2"><line x1="518.9" x2="518.9" y1="24" y2="380"/><circle cx="518.9" cy="339.4" r="4" fill="var(--color-ink)"/><text x="526.9" y="343.4" text-anchor="start">627 MW at 13:00</text><text class="sub" x="526.9" y="361.4" text-anchor="start">the grid fails again</text></g>
         </svg>
         <figcaption><span class="key key--actual">Actual load</span> <span class="key key--model">Model forecast</span> Hourly, from the DILLI·GRID test year. Gaps are hours missing from the record.</figcaption>
       </figure>
@@ -85,7 +89,7 @@
 
 <section class="work" id="work" aria-labelledby="work-head">
   <div class="container">
-    <h2 id="work-head" data-reveal>Five systems I have built</h2>
+    <h2 data-wipe-head id="work-head" data-reveal>Five systems I have built</h2>
 
     <article class="case" data-reveal aria-labelledby="oms-head">
       <div class="case__text">
@@ -170,7 +174,7 @@
 <section class="lab" id="model" aria-labelledby="lab-head">
   <div class="container lab__grid">
     <div class="lab__intro" data-reveal>
-      <h2 id="lab-head">Ask the model about any hour in Delhi</h2>
+      <h2 data-wipe-head id="lab-head">Ask the model about any hour in Delhi</h2>
       <p>This is the DILLI·GRID model itself: 220 trees running in your browser, no server. It learned from 2010 to 2012, so it answers in that era’s terms.</p>
     </div>
     <form class="lab__panel well" data-lab aria-describedby="lab-note" onsubmit="return false">
@@ -210,8 +214,8 @@
 <section class="path" id="path" aria-labelledby="path-head">
   <div class="container path__grid">
     <div class="path__side" data-reveal>
-      <h2 id="path-head">From feeders to forecasts</h2>
-      <figure class="portrait">
+      <h2 data-wipe-head id="path-head">From feeders to forecasts</h2>
+      <figure class="portrait" data-wipe>
         <video src="assets/towers.mp4" poster="assets/towers.jpg" width="720" height="960" muted playsinline preload="none" data-towers aria-label="Akash sitting on a ledge between apartment towers at dusk"></video>
       </figure>
     </div>
@@ -249,9 +253,9 @@
 
 <footer class="contact" id="contact" aria-labelledby="contact-head">
   <div class="container contact__grid">
-    <figure class="contact__photo" data-reveal><img src="assets/skyline.jpg" width="1600" height="1706" alt="" loading="lazy"></figure>
+    <figure class="contact__photo" data-wipe><img src="assets/skyline.jpg" width="1600" height="1706" alt="" loading="lazy"></figure>
     <div class="contact__body">
-    <h2 id="contact-head" class="contact__head" data-reveal>Building for the grid? Write to me.</h2>
+    <h2 data-wipe-head id="contact-head" class="contact__head" data-reveal>Building for the grid? Write to me.</h2>
     <a class="contact__mail" href="mailto:akash.mall.mac@gmail.com" data-reveal>akash.mall.mac<wbr>@gmail.com</a>
     <div class="contact__row">
       <ul class="contact__links">
