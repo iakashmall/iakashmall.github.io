@@ -139,7 +139,7 @@
     };
   }
 
-  if (!motion) { paintChapter(1); return; }
+  if (!motion) { paintChapter(1); const L = $('[data-loader]'); if (L) L.remove(); return; }
 
   /* ===== Cinematic layer ===== */
   G.registerPlugin(ST, Split);
@@ -167,7 +167,7 @@
     /* Hero: the specimen sets itself */
     const name = new Split('.poster__name', { type: 'chars', charsClass: 'split-char', mask: 'chars' });
     const stmt = new Split('.hero__statement', { type: 'lines', linesClass: 'split-line', mask: 'lines' });
-    const tl = G.timeline({ defaults: { ease: 'expo.out' } });
+    const tl = G.timeline({ defaults: { ease: 'expo.out' }, paused: true });
     tl.from(name.chars, { yPercent: 115, duration: 1.4, stagger: 0.045 }, 0.35)
       .from(stmt.lines, { yPercent: 110, duration: 1.2, stagger: 0.1 }, 0.9)
       .from('.hero__side', { y: 30, opacity: 0, duration: 1.2 }, 1.1);
@@ -200,21 +200,19 @@
         ST.create({ trigger: '[data-chapter-pin]', start: 'top top', end: '+=260%', pin: true, scrub: true, anticipatePin: 1,
           onUpdate: (self) => paintChapter(Math.min(1, Math.max(0, (self.progress - 0.05) / 0.85))) });
       }
-      /* Work: the track slides sideways while pinned */
-      const track = $('[data-work-track]'), count = $('[data-work-n]'), panels = $$('.panel', track);
-      const dist = () => track.scrollWidth - innerWidth;
-      let ragDone = false;
-      const tween = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-work-pin]', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const i = Math.min(panels.length - 1, Math.round(self.progress * (panels.length - 1)));
-          count.textContent = String(i + 1).padStart(2, '0');
-          if (!ragDone && self.progress > 0.12) { ragDone = true; playRag(); }
-        } } });
-      panels.forEach((p) => {
-        const media = $('.panel__media > *', p);
-        if (media) G.fromTo(media, { xPercent: 12 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-        G.from($('.panel__title', p), { yPercent: 30, opacity: 0, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left 90%', end: 'left 50%', scrub: true } });
+      /* Work: cards stick and pile; the one underneath steps back */
+      const panels = $$('.work .panel'), count = $('[data-work-n]');
+      panels.forEach((p, i) => {
+        p.style.setProperty('--i', i);
+        ST.create({ trigger: p, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => { if (self.isActive) count.textContent = String(i + 1).padStart(2, '0'); } });
+        const next = panels[i + 1];
+        if (next) G.fromTo(p, { scale: 1, filter: 'brightness(1)' }, { scale: 0.93, filter: 'brightness(0.95)', ease: 'none', immediateRender: false, scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true } });
+        G.from(p.querySelectorAll('.panel__title, .panel__role, .panel__text > p:not([class]), .figs, .stack, .link'), { y: 40, opacity: 0, stagger: 0.06, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 75%' } });
+        const m = $('.panel__media > *', p);
+        if (m) G.fromTo(m, { yPercent: 10, scale: 0.96 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'top top', scrub: true } });
       });
+      const ragPanel = rag && rag.closest('.panel');
+      if (ragPanel) ST.create({ trigger: ragPanel, start: 'top 60%', once: true, onEnter: playRag });
       return () => { chapter && chapter.classList.remove('is-scrubbing'); paintChapter(1); };
     });
     mm.add('(max-width: 60rem), (max-height: 639px)', () => { paintChapter(1); });
@@ -232,6 +230,75 @@
     /* Contact: the email rises after the head */
     G.from('.contact__mail', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact__mail', start: 'top 92%' } });
 
+    /* Intro: words darken as the statement scrolls through */
+    $$('[data-fill]').forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/); el.setAttribute('aria-label', el.textContent.trim()); el.textContent = '';
+      const spans = words.map((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; el.appendChild(s); if (i < words.length - 1) el.appendChild(document.createTextNode(' ')); return s; });
+      ST.create({ trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: (self) => { const n = Math.round(self.progress * spans.length); spans.forEach((s, i) => s.classList.toggle('is-on', i < n)); } });
+    });
+
+    /* Footer: the name rises letter by letter */
+    const giant = $('[data-giant]');
+    if (giant) {
+      const gs = new Split(giant, { type: 'chars', charsClass: 'split-char', mask: 'chars' });
+      G.from(gs.chars, { yPercent: 105, stagger: 0.05, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: giant, start: 'top 95%' } });
+    }
+
+    /* Loader: the name builds in tints, the count runs, the curtain lifts, then the hero sets */
+    const loader = $('[data-loader]');
+    const seen = (() => { try { return sessionStorage.getItem('am-seen'); } catch (e) { return null; } })();
+    if (loader) {
+      const letters = $$('.loader__name span', loader), n = $('[data-load-n]', loader), c = { v: 0 };
+      const lt = G.timeline({ onComplete: () => { loader.remove(); try { sessionStorage.setItem('am-seen', '1'); } catch (e) {} } });
+      lenis.stop();
+      lt.to(letters, { opacity: 0.25, duration: 0.25, stagger: 0.05 })
+        .to(letters, { opacity: 0.6, duration: 0.25, stagger: 0.05 }, 0.2)
+        .to(letters, { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.45)
+        .to(c, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { n.textContent = Math.round(c.v); } }, 0)
+        .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onStart: () => { tl.play(); lenis.start(); } }, '+=0.15');
+      if (seen) lt.timeScale(2.2);
+      G.set(loader, { clipPath: 'inset(0 0 0% 0)' });
+    } else tl.play();
+
     ST.refresh();
   });
+
+  /* Pointer effects: only for a fine pointer */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('has-cursor');
+    const cur = $('[data-cursor]'), label = $('[data-cursor-label]');
+    const xTo = G.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), yTo = G.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); cur.classList.add('is-on'); }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('[data-cursor-text]'), l = e.target.closest('a, button, select, input, label');
+      cur.classList.toggle('is-big', !!t && !l); label.textContent = t ? t.dataset.cursorText : '';
+      cur.classList.toggle('is-link', !!l);
+      cur.classList.toggle('is-dark', !!e.target.closest('.contact, .rag__q, .btn--primary'));
+    });
+
+    /* Magnetic buttons */
+    $$('[data-magnetic]').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); G.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.4, duration: 0.4, ease: 'power3.out' }); });
+      b.addEventListener('pointerleave', () => G.to(b, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' }));
+    });
+
+    /* Hero: pictures trail the pointer */
+    const trail = $('[data-trail]'), hero = $('.hero');
+    if (trail && hero) {
+      const srcs = [1, 2, 3, 4, 5, 6, 7].map((i) => `assets/trail/t${i}.jpg`);
+      const pool = srcs.map((s) => { const im = new Image(); im.src = s; im.alt = ''; im.decoding = 'async'; im.style.opacity = 0; trail.appendChild(im); return im; });
+      let k = 0, lx = 0, ly = 0, z = 1;
+      hero.addEventListener('pointermove', (e) => {
+        if (e.target.closest('a, button')) return;
+        const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        if (Math.hypot(x - lx, y - ly) < 110) return; lx = x; ly = y;
+        const im = pool[k++ % pool.length], w = im.offsetWidth || 180, h = im.offsetHeight || 225;
+        G.killTweensOf(im); im.style.zIndex = z++;
+        G.fromTo(im, { x: x - w / 2, y: y - h / 2, scale: 0.55, opacity: 0, rotation: G.utils.random(-9, 9) },
+          { scale: 1, opacity: 1, rotation: G.utils.random(-4, 4), duration: 0.5, ease: 'expo.out' });
+        G.to(im, { opacity: 0, scale: 0.85, y: '+=40', duration: 0.8, ease: 'power2.in', delay: 0.7 });
+      });
+    }
+  }
 })();

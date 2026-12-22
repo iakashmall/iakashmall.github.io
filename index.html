@@ -16,10 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="loader" data-loader aria-hidden="true">
+  <p class="loader__name"><span>A</span><span>k</span><span>a</span><span>s</span><span>h</span><span>&nbsp;</span><span>M</span><span>a</span><span>l</span><span>l</span></p>
+  <p class="loader__count"><span data-load-n>0</span></p>
+  <p class="loader__line">Software for power grids</p>
+</div>
+<div class="cursor" data-cursor aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-progress></span></div>
 
@@ -34,7 +40,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary nav__cta" href="assets/Akash-Mall-Resume.pdf" download>Résumé</a>
+    <a class="btn btn--primary nav__cta" data-magnetic href="assets/Akash-Mall-Resume.pdf" download>Résumé</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu>Menu</button>
   </div>
 </header>
@@ -42,6 +48,7 @@
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="hero-name">
+  <div class="trail" data-trail aria-hidden="true"></div>
   <div class="container">
     <div class="poster" data-poster>
       <h1 id="hero-name" class="poster__name" data-split-chars>Akash Mall</h1>
@@ -51,13 +58,19 @@
       <div class="hero__side" data-rise>
         <p>Software Engineer at Sharika Spintech. Outage management, load forecasting and LLM assistants for Indian utilities.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="#work">See the work</a>
-          <a class="btn btn--secondary" href="mailto:akash.mall.mac@gmail.com">Email me</a>
+          <a class="btn btn--primary" data-magnetic href="#work">See the work</a>
+          <a class="btn btn--secondary" data-magnetic href="mailto:akash.mall.mac@gmail.com">Email me</a>
         </div>
       </div>
     </div>
   </div>
   <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+</section>
+
+<section class="intro" aria-label="About my work">
+  <div class="container">
+    <p class="intro__text" data-fill>When a feeder trips at two in the morning, someone opens the software I build. Outage maps, crew dispatch, load forecasts and assistants that answer from the documents, built for the people who keep the lights on.</p>
+  </div>
 </section>
 
 <section class="waterfall" aria-labelledby="fall-head">
@@ -86,7 +99,7 @@
           <li data-step="3">Demand never left. Supply did. Over the whole unseen year, the model was off by 2.89%.</li>
         </ol>
       </div>
-      <figure class="chart" data-blackout>
+      <figure class="chart" data-blackout data-cursor-text="Scroll">
         <svg class="chart__svg" viewBox="0 0 720 440" role="img" aria-labelledby="chart-title chart-desc">
           <title id="chart-title">Delhi electricity load, 28 July to 1 August 2012</title>
           <desc id="chart-desc">The model’s forecast stays between about 3,000 and 4,800 megawatts. Actual load collapses twice, on 30 July from 02:00 and on 31 July at 13:00, when the northern grid failed.</desc>
@@ -119,7 +132,7 @@
           <p class="stack">Node.js, PostGIS, Kafka, Docker, GitHub Actions</p>
           <a class="link" href="https://github.com/iakashmall/Outage-Management-System">Code on GitHub</a>
         </div>
-        <div class="panel__media"><svg class="flow" viewBox="0 0 560 360" role="img" aria-label="Architecture: SCADA alarms flow through Kafka into the backend, which writes to PostGIS and pushes live updates to the control room and the crew app" data-flow>
+        <div class="panel__media" data-cursor-text="Code"><svg class="flow" viewBox="0 0 560 360" role="img" aria-label="Architecture: SCADA alarms flow through Kafka into the backend, which writes to PostGIS and pushes live updates to the control room and the crew app" data-flow>
           <g class="flow__edges">
             <path id="e1" d="M120 180H170"/><path id="e2" d="M290 180H330"/><path id="e3" d="M395 205V260"/>
             <path id="e4" d="M460 165C480 165 470 95 490 95"/><path id="e5" d="M460 195C480 195 470 265 490 265"/>
@@ -150,7 +163,7 @@
           <p class="stack">LangChain, FAISS, sentence-transformers, Ollama</p>
           <a class="link" href="https://github.com/iakashmall/ask-my-portfolio">Code on GitHub</a>
         </div>
-        <div class="panel__media rag" data-rag>
+        <div class="panel__media rag" data-rag data-cursor-text="RAG">
           <div class="rag__q"><p>What did Akash build in the outage management system?</p></div>
           <p class="rag__status">Searching 50 chunks, top 5</p>
           <ol class="rag__src" aria-label="Retrieved sources"><li>OMS README</li><li>OMS README</li><li>Résumé</li><li>OMS docs</li><li>Résumé</li></ol>
@@ -168,7 +181,7 @@
           <p class="stack">XGBoost, scikit-learn</p>
           <a class="link" href="https://github.com/iakashmall/DILLI-GRID-Delhi-Electricity-Load-Forecasting">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true"><span class="big">2.89<small class="pct">%</small></span></div>
+        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">2.89<small class="pct">%</small></span></div>
       </article>
       <article class="panel" aria-labelledby="p4">
         <div class="panel__text">
@@ -180,7 +193,7 @@
           <p class="stack">TensorFlow, XGBoost, PSI</p>
           <a class="link" href="https://github.com/iakashmall/iex-price-forecasting">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true"><span class="big">24<small>h</small></span></div>
+        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">24<small>h</small></span></div>
       </article>
       <article class="panel" aria-labelledby="p5">
         <div class="panel__text">
@@ -192,7 +205,7 @@
           <p class="stack">PyTorch</p>
           <a class="link" href="https://github.com/iakashmall/Transformer">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true"><span class="big">168<small>h</small></span></div>
+        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">168<small>h</small></span></div>
       </article>
     </div>
   </div>
@@ -204,7 +217,7 @@
       <h2 id="lab-head" data-split-lines>Ask the model about any hour in Delhi</h2>
       <p data-rise>This is the DILLI·GRID model itself, 220 trees running in your browser. It learned from 2010 to 2012, so it answers in that era’s terms.</p>
     </div>
-    <form class="lab__panel" data-lab aria-describedby="lab-note" onsubmit="return false">
+    <form class="lab__panel" data-cursor-text="Try it" data-lab aria-describedby="lab-note" onsubmit="return false">
       <div class="lab__controls">
         <label>Month
           <select name="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
@@ -298,7 +311,7 @@
 <footer class="contact" id="contact" aria-labelledby="contact-head">
   <div class="container">
     <h2 id="contact-head" class="contact__head" data-split-chars>Write to me.</h2>
-    <a class="contact__mail" href="mailto:akash.mall.mac@gmail.com">akash.mall.mac<wbr>@gmail.com</a>
+    <a class="contact__mail" data-cursor-text="Write" href="mailto:akash.mall.mac@gmail.com">akash.mall.mac<wbr>@gmail.com</a>
     <div class="contact__row">
       <ul class="contact__links">
         <li><a href="https://linkedin.com/in/akashmall16">LinkedIn</a></li>
@@ -308,12 +321,13 @@
       <p class="contact__note">Set in Bodoni Moda and Geist. Load data: Delhi SLDC via the public Ecohen4/Delhi dataset. Blackout times: Wikipedia, 2012 India blackouts.</p>
     </div>
   </div>
+  <p class="contact__giant" aria-hidden="true" data-giant>Akash Mall</p>
 </footer>
 
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
