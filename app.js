@@ -10,21 +10,7 @@
   const nav = $('[data-nav]'), menu = $('[data-menu]');
   menu.addEventListener('click', () => { const o = !nav.classList.contains('is-open'); nav.classList.toggle('is-open', o); menu.setAttribute('aria-expanded', String(o)); });
 
-  /* The poster's metric guides sit on the face's real cap height, x-height and baseline */
-  const poster = $('[data-poster]');
-  const placeGuides = () => {
-    const h1 = $('.poster__name', poster), fs = parseFloat(getComputedStyle(h1).fontSize);
-    const probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    h1.appendChild(probe); const base = probe.offsetTop; probe.remove();
-    const c = document.createElement('canvas').getContext('2d'); c.font = `400 ${fs}px "Bodoni Moda"`;
-    const cap = c.measureText('H').actualBoundingBoxAscent, xh = c.measureText('x').actualBoundingBoxAscent;
-    const top = h1.offsetTop;
-    $('.guide--asc', poster).style.top = top + base - cap + 'px';
-    $('.guide--x', poster).style.top = top + base - xh + 'px';
-    $('.guide--base', poster).style.top = top + base + 'px';
-  };
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-  fontsReady.then(placeGuides); addEventListener('resize', placeGuides);
 
   /* Architecture: alarms flowing */
   const flow = $('.flow');
@@ -177,19 +163,15 @@
   });
 
   fontsReady.then(() => {
-    placeGuides();
 
     /* Hero: the specimen sets itself */
     const name = new Split('.poster__name', { type: 'chars', charsClass: 'split-char', mask: 'chars' });
     const stmt = new Split('.hero__statement', { type: 'lines', linesClass: 'split-line', mask: 'lines' });
     const tl = G.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('.guide', { scaleX: 0, duration: 1.6, stagger: 0.14, ease: 'expo.inOut' })
-      .from('.guide em', { opacity: 0, y: 6, duration: 0.6, stagger: 0.1 }, '-=0.6')
-      .from(name.chars, { yPercent: 115, duration: 1.4, stagger: 0.045 }, 0.35)
+    tl.from(name.chars, { yPercent: 115, duration: 1.4, stagger: 0.045 }, 0.35)
       .from(stmt.lines, { yPercent: 110, duration: 1.2, stagger: 0.1 }, 0.9)
       .from('.hero__side', { y: 30, opacity: 0, duration: 1.2 }, 1.1);
     G.to('.poster', { yPercent: -18, scale: 0.94, transformOrigin: 'left bottom', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    G.to('.guide', { scaleX: 0.6, opacity: 0.4, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     /* Heads: lines rise out of their own baseline */
     $$('[data-split-lines]').forEach((el) => {
