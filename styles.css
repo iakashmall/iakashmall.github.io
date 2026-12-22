@@ -274,3 +274,26 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
 :root { --display-weight: 500; }
 h1, h2, h3, .poster__name, .hero__statement, .fall__line, .panel__title, .figs dd, .panel__media--type .big, .lab__mw, .glyphs__big, .glyphs__grid button, .rag__a, .contact__head, .contact__mail, .wordmark { font-weight: 500; font-variation-settings: "opsz" 18; }
 .rag__a, .glyphs__grid button, .wordmark { font-variation-settings: "opsz" 14; }
+
+/* Work track, fixed to the viewport: panels never outgrow the pinned screen, so nothing reflows while it slides */
+@media (min-width: 60.01rem) and (min-height: 640px) {
+  .work__pin { height: 100svh; min-height: 0; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: var(--space-lg); padding-block: calc(var(--nav-h) + var(--space-lg)) var(--space-xl); }
+  .work__track { height: 100%; align-items: stretch; }
+  .panel { height: 100%; max-height: 600px; overflow: hidden; align-self: center; }
+  .panel__text { display: flex; flex-direction: column; overflow: hidden; padding: clamp(var(--space-lg), 3.2vh, var(--space-xl)); }
+  .panel__title { font-size: clamp(1.75rem, 4.6vh, 3.25rem); }
+  .panel__role { margin-block: var(--space-2xs) var(--space-sm); }
+  .panel__text > p:not([class]) { font-size: var(--text-sm); line-height: 1.5; }
+  .figs { margin: var(--space-md) 0; }
+  .figs dd { font-size: clamp(1.4rem, 3vh, 1.95rem); }
+  .panel__text .link { margin-top: auto; }
+  .panel__media { overflow: hidden; padding: var(--space-lg); }
+  .rag { align-content: start; }
+  .rag__a { min-height: 0; height: 8.4em; overflow: hidden; font-size: var(--text-md); }
+  .panel__media--type .big { font-size: clamp(5rem, 18vh, 12rem); }
+}
+.work__pin { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60.01rem) and (min-height: 640px) {
+  .panel { max-height: 540px; }
+  .panel__text .link { margin-top: var(--space-xs); }
+}

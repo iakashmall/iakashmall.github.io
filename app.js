@@ -193,18 +193,18 @@
     });
 
     const mm = G.matchMedia();
-    mm.add('(min-width: 60.01rem)', () => {
+    mm.add('(min-width: 60.01rem) and (min-height: 640px)', () => {
       /* Blackout: pinned while the actual line runs */
       if (chapter) {
         chapter.classList.add('is-scrubbing'); paintChapter(0);
-        ST.create({ trigger: '[data-chapter-pin]', start: 'top top', end: '+=260%', pin: true, scrub: true,
+        ST.create({ trigger: '[data-chapter-pin]', start: 'top top', end: '+=260%', pin: true, scrub: true, anticipatePin: 1,
           onUpdate: (self) => paintChapter(Math.min(1, Math.max(0, (self.progress - 0.05) / 0.85))) });
       }
       /* Work: the track slides sideways while pinned */
       const track = $('[data-work-track]'), count = $('[data-work-n]'), panels = $$('.panel', track);
       const dist = () => track.scrollWidth - innerWidth;
       let ragDone = false;
-      const tween = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-work-pin]', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+      const tween = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-work-pin]', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (self) => {
           const i = Math.min(panels.length - 1, Math.round(self.progress * (panels.length - 1)));
           count.textContent = String(i + 1).padStart(2, '0');
@@ -217,7 +217,7 @@
       });
       return () => { chapter && chapter.classList.remove('is-scrubbing'); paintChapter(1); };
     });
-    mm.add('(max-width: 60rem)', () => { paintChapter(1); });
+    mm.add('(max-width: 60rem), (max-height: 639px)', () => { paintChapter(1); });
 
     /* The plate: printed from the bottom edge, then settles */
     G.fromTo('.plate__frame', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.plate', start: 'top 80%' } });
