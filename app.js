@@ -14,7 +14,7 @@
   addEventListener('scroll', setStuck, { passive: true }); setStuck();
 
   /* The load scale: one set of steps for every colour that stands for demand */
-  const STEPS = ['--l0', '--l1', '--l2', '--l3', '--marigold'];
+  const STEPS = ['--d0', '--d1', '--d2', '--d3', '--brass'];
   const bin = (mw) => [2200, 2800, 3400, 4000].filter((t) => mw >= t).length;
   const heatOf = (mw) => `var(${STEPS[bin(mw)]})`;
 
@@ -343,9 +343,8 @@
       const t = e.target.closest('[data-cursor-text]'), l = e.target.closest('a, button, select, input, label');
       cur.classList.toggle('is-big', !!t && !l); label.textContent = t ? t.dataset.cursorText : '';
       cur.classList.toggle('is-link', !!l);
-      const dark = !!e.target.closest('.hero, .nav, .intro, .glyphs, .panel--oms .panel__media, .panel--dilli .panel__media, .panel--iex .panel__media, .panel--plt .panel__media, .chapter.is-out, .band--4, .band--5, .lab__out[data-load="0"], .lab__out[data-load="1"]');
-      const hot = !dark && !!e.target.closest('.contact, .band, .chapter, .lab__out, .panel__media');
-      cur.classList.toggle('is-dark', dark); cur.classList.toggle('is-night', hot);
+      const dark = !!e.target.closest('.panel--oms .panel__media, .panel--plt .panel__media, .chapter.is-out, .contact, .rag__q');
+      cur.classList.toggle('is-dark', dark);
     });
 
     /* Magnetic buttons */
@@ -357,7 +356,7 @@
     /* Hero: pictures trail the pointer */
     const trail = $('[data-trail]'), hero = $('.hero');
     if (trail && hero) {
-      const srcs = [1, 2, 3, 4, 5, 6, 7].map((i) => `assets/trail/t${i}.jpg`);
+      const srcs = [1, 2, 3, 4, 5, 6, 7].map((i) => `assets/trail/t${i}.jpg?v=3`);
       const pool = srcs.map((s) => { const im = new Image(); im.src = s; im.alt = ''; im.decoding = 'async'; im.style.opacity = 0; trail.appendChild(im); return im; });
       let k = 0, lx = 0, ly = 0, z = 1;
       hero.addEventListener('pointermove', (e) => {
