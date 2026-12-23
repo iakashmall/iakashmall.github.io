@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akash Mall · Software for power grids</title>
 <meta name="description" content="Akash Mall builds outage management software, load and price forecasting models and RAG assistants for Indian power utilities.">
-<meta name="theme-color" content="#f6efe3">
+<meta name="theme-color" content="#0c1233">
 <meta property="og:title" content="Akash Mall · Software for power grids">
 <meta property="og:description" content="Outage management, load forecasting and LLM assistants for Indian utilities.">
-<meta property="og:image" content="https://iakashmall.github.io/assets/og.png">
+<meta property="og:image" content="https://iakashmall.github.io/assets/og-colour.png">
 <meta property="og:url" content="https://iakashmall.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="loader" data-loader aria-hidden="true">
+  <div class="loader__cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p class="loader__name"><span>A</span><span>k</span><span>a</span><span>s</span><span>h</span><span>&nbsp;</span><span>M</span><span>a</span><span>l</span><span>l</span></p>
   <p class="loader__count"><span data-load-n>0</span></p>
   <p class="loader__line">Software for power grids</p>
@@ -64,7 +65,13 @@
       </div>
     </div>
   </div>
-  <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+  <figure class="skyline" data-skyline>
+    <figcaption class="container skyline__cap">
+      <span>Delhi’s electricity demand, one bar a week, March 2010 to March 2013. Marigold marks the peak.</span>
+      <output class="skyline__read" data-skyline-read aria-live="off"></output>
+    </figcaption>
+    <div class="skyline__bars" data-skyline-bars role="img" aria-label="Bar chart of average weekly electricity demand in Delhi. It falls to about 2,100 megawatts in winter and climbs to 4,430 megawatts in June 2012."></div>
+  </figure>
 </section>
 
 <section class="intro" aria-label="About my work">
@@ -74,16 +81,14 @@
 </section>
 
 <section class="waterfall" aria-labelledby="fall-head">
-  <div class="container">
     <h2 id="fall-head" class="visually-hidden">The numbers behind the work</h2>
     <ol class="fall" data-fall>
-      <li><span class="fall__size">120</span><p class="fall__line" style="--s:var(--fall-1)"><span>1,000 alarms a second</span></p><span class="fall__note">Kafka ingestion I load-tested, zero consumer lag</span></li>
-      <li><span class="fall__size">96</span><p class="fall__line" style="--s:var(--fall-2)"><span>2.89<span class="pct">%</span> off on an unseen year</span></p><span class="fall__note">DILLI·GRID, Delhi hourly load</span></li>
-      <li><span class="fall__size">72</span><p class="fall__line" style="--s:var(--fall-3)"><span>3.8 seconds to a cited answer</span></p><span class="fall__note">Ask My Portfolio on local Llama 3.2</span></li>
-      <li><span class="fall__size">56</span><p class="fall__line" style="--s:var(--fall-4)"><span>15 substations on the Ganga Corridor</span></p><span class="fall__note">Outage Management System, team project</span></li>
-      <li><span class="fall__size">40</span><p class="fall__line" style="--s:var(--fall-5)"><span>50+ live feeder tags watched for anomalies</span></p><span class="fall__note">SCADA analytics, Sharika Enterprises</span></li>
+      <li class="band band--1"><div class="container"><p class="fall__line"><span>1,000 alarms a second</span></p><span class="fall__note">Kafka ingestion I load-tested, zero consumer lag</span></div></li>
+      <li class="band band--2"><div class="container"><p class="fall__line"><span>2.89<span class="pct">%</span> off on an unseen year</span></p><span class="fall__note">DILLI·GRID, Delhi hourly load</span></div></li>
+      <li class="band band--3"><div class="container"><p class="fall__line"><span>3.8 seconds to a cited answer</span></p><span class="fall__note">Ask My Portfolio on local Llama 3.2</span></div></li>
+      <li class="band band--4"><div class="container"><p class="fall__line"><span>15 substations on the Ganga Corridor</span></p><span class="fall__note">Outage Management System, team project</span></div></li>
+      <li class="band band--5"><div class="container"><p class="fall__line"><span>50+ live feeder tags watched for anomalies</span></p><span class="fall__note">SCADA analytics, Sharika Enterprises</span></div></li>
     </ol>
-  </div>
 </section>
 
 <section class="chapter" id="blackout" aria-labelledby="blackout-head" data-chapter>
@@ -114,11 +119,11 @@
 <section class="work" id="work" aria-labelledby="work-head" data-work>
   <div class="work__pin" data-work-pin>
     <div class="container work__head">
-      <h2 id="work-head" data-split-lines>Five systems I have built</h2>
-      <p class="work__count" aria-hidden="true"><span data-work-n>01</span> / 05</p>
+      <h2 id="work-head" data-split-lines>Six systems I have built</h2>
+      <p class="work__count" aria-hidden="true"><span data-work-n>01</span> / 06</p>
     </div>
     <div class="work__track" data-work-track>
-      <article class="panel" aria-labelledby="p1">
+      <article class="panel panel--oms" aria-labelledby="p1">
         <div class="panel__text">
           <p class="panel__no">01</p>
           <h3 id="p1" class="panel__title">Outage Management System</h3>
@@ -150,7 +155,7 @@
           <text class="s" x="16" y="60">updated live over socket.io</text>
         </svg></div>
       </article>
-      <article class="panel" aria-labelledby="p2">
+      <article class="panel panel--rag" aria-labelledby="p2">
         <div class="panel__text">
           <p class="panel__no">02</p>
           <h3 id="p2" class="panel__title">Ask My Portfolio</h3>
@@ -171,7 +176,7 @@
           <div class="rag__foot"><p>A replay of a typical exchange. The answer paraphrases the project docs.</p><button class="btn btn--small" type="button" data-rag-replay>Replay</button></div>
         </div>
       </article>
-      <article class="panel" aria-labelledby="p3">
+      <article class="panel panel--dilli" aria-labelledby="p3">
         <div class="panel__text">
           <p class="panel__no">03</p>
           <h3 id="p3" class="panel__title">DILLI·GRID</h3>
@@ -181,9 +186,32 @@
           <p class="stack">XGBoost, scikit-learn</p>
           <a class="link" href="https://github.com/iakashmall/DILLI-GRID-Delhi-Electricity-Load-Forecasting">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">2.89<small class="pct">%</small></span></div>
+        <div class="panel__media" data-cursor-text="Load">
+          <figure class="heat">
+            <div class="heat__grid" data-heat role="img" aria-label="Average Delhi load for every hour of the day, by month. Winter nights are lowest, near 1,300 megawatts. June to August afternoons and nights are highest, above 4,000."></div>
+            <figcaption>Average load by month and hour, midnight to midnight</figcaption>
+          </figure>
+        </div>
       </article>
-      <article class="panel" aria-labelledby="p4">
+      <article class="panel panel--afilar" aria-labelledby="p6">
+        <div class="panel__text">
+          <h3 id="p6" class="panel__title">AFILAR</h3>
+          <p class="panel__role">Facial ID with anti-spoofing, built with <a href="https://github.com/shandilyabh">Abhishek Shandilya</a>.</p>
+          <p>A camera login that checks it is looking at a live person before it trusts the face. FaceNet turns the face into numbers, FAISS finds the match, and a spoof attempt goes straight to Slack. A PDF report closes the day.</p>
+          <dl class="figs"><div><dt>Numbers per face</dt><dd class="fig">512</dd></div><div><dt>Seconds of liveness check</dt><dd class="fig">3</dd></div></dl>
+          <p class="stack">PyTorch, FaceNet, MiniFASNet, FAISS, Firebase, Slack</p>
+          <a class="link" href="https://github.com/shandilyabh/afilar">Code on GitHub</a>
+        </div>
+        <div class="panel__media" data-cursor-text="Scan">
+          <figure class="scan" data-scan>
+            <div class="scan__view" role="img" aria-label="Illustration: a pixelated portrait of Akash sharpens as a scan line passes over it">
+              <img class="scan__raw" src="assets/scan-raw.png" alt=""><img class="scan__clear" src="assets/scan.jpg" alt=""><span class="scan__box"></span><span class="scan__line"></span>
+            </div>
+            <ol><li>Face found</li><li>Eyes open</li><li>Live person</li><li>Matched</li></ol>
+          </figure>
+        </div>
+      </article>
+      <article class="panel panel--iex" aria-labelledby="p4">
         <div class="panel__text">
           <p class="panel__no">04</p>
           <h3 id="p4" class="panel__title">IEX day-ahead prices</h3>
@@ -193,9 +221,15 @@
           <p class="stack">TensorFlow, XGBoost, PSI</p>
           <a class="link" href="https://github.com/iakashmall/iex-price-forecasting">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">24<small>h</small></span></div>
+        <div class="panel__media" data-cursor-text="Error">
+          <figure class="duel" role="img" aria-label="sMAPE on the synthetic benchmark: 40.7 percent before, 28.0 percent with the LSTM">
+            <div class="duel__row" style="--v:40.7"><span class="duel__bar"></span><p><b>40.7<span class="pct">%</span></b> before</p></div>
+            <div class="duel__row duel__row--win" style="--v:28"><span class="duel__bar"></span><p><b>28.0<span class="pct">%</span></b> LSTM</p></div>
+            <figcaption>sMAPE on the synthetic benchmark. Lower is better.</figcaption>
+          </figure>
+        </div>
       </article>
-      <article class="panel" aria-labelledby="p5">
+      <article class="panel panel--plt" aria-labelledby="p5">
         <div class="panel__text">
           <p class="panel__no">05</p>
           <h3 id="p5" class="panel__title">PowerLoad Transformer</h3>
@@ -205,7 +239,13 @@
           <p class="stack">PyTorch</p>
           <a class="link" href="https://github.com/iakashmall/Transformer">Code on GitHub</a>
         </div>
-        <div class="panel__media panel__media--type" aria-hidden="true" data-cursor-text="View"><span class="big">168<small>h</small></span></div>
+        <div class="panel__media" data-cursor-text="24 h">
+          <figure class="seq" role="img" aria-label="168 hours of history, drawn as seven rows of 24, become one row of 24 forecast hours">
+            <div class="seq__in" data-seq="168"></div>
+            <div class="seq__out" data-seq="24"></div>
+            <figcaption><span>Seven days in</span><span>One day out</span></figcaption>
+          </figure>
+        </div>
       </article>
     </div>
   </div>
@@ -235,6 +275,7 @@
         <p class="lab__label" id="lab-note">Predicted Delhi load</p>
         <p class="lab__value" aria-live="polite"><span class="lab__mw" data-mw>…</span><span class="unit">MW</span></p>
         <svg class="lab__day" viewBox="0 0 480 160" role="img" aria-label="Predicted load for each hour of the chosen day" data-day></svg>
+        <ol class="scale" data-scale aria-label="Load colour scale, in megawatts"><li>under 2,200</li><li>2,200</li><li>2,800</li><li>3,400</li><li>over 4,000</li></ol>
         <p class="lab__foot">The same day, hour by hour. Lag-free version, 5.1% error on held-out data.</p>
       </div>
     </form>
@@ -280,7 +321,7 @@
 <section class="path" id="path" aria-labelledby="path-head">
   <div class="container path__grid">
     <figure class="plate" data-plate>
-      <div class="plate__frame"><img src="assets/plate.jpg" width="993" height="1400" alt="Akash Mall, standing under a frangipani tree" loading="lazy"></div>
+      <div class="plate__frame"><img src="assets/plate-colour.jpg" width="993" height="1400" alt="Akash Mall, standing under a frangipani tree" loading="lazy"></div>
       <figcaption>Akash Mall, Software Engineer</figcaption>
     </figure>
     <div>
@@ -318,7 +359,7 @@
         <li><a href="https://github.com/iakashmall">GitHub</a></li>
         <li><a href="assets/Akash-Mall-Resume.pdf" download>Résumé (PDF)</a></li>
       </ul>
-      <p class="contact__note">Set in Bodoni Moda and Geist. Load data: Delhi SLDC via the public Ecohen4/Delhi dataset. Blackout times: Wikipedia, 2012 India blackouts.</p>
+      <p class="contact__note">Load data: Delhi SLDC via the public Ecohen4/Delhi dataset. Blackout times: Wikipedia, 2012 India blackouts.</p>
     </div>
   </div>
   <p class="contact__giant" aria-hidden="true" data-giant>Akash Mall</p>
@@ -328,6 +369,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>
